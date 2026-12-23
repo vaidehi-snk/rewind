@@ -1,0 +1,36 @@
+@base = http://127.0.0.1:8080/api
+
+### Compare policies
+POST {{base}}/replay
+Content-Type: application/json
+
+< ./duplicate.json
+
+### Reduce to D1 and D3
+POST {{base}}/isolate
+Content-Type: application/json
+
+< ./duplicate.json
+
+### Save a copy
+POST {{base}}/incidents
+Content-Type: application/json
+
+< ./duplicate.json
+
+> {% client.global.set("savedId", response.body.id); %}
+
+### List
+GET {{base}}/incidents?page=0
+
+### Rename the saved copy
+PATCH {{base}}/incidents/{{savedId}}
+Content-Type: application/json
+
+{"title":"Duplicate on retry"}
+
+### Reopen
+GET {{base}}/incidents/{{savedId}}
+
+### Remove the test copy
+DELETE {{base}}/incidents/{{savedId}}

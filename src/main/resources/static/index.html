@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewind | Refund replay</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1140px;background:#f4f5f1;color:#152b33;font:16px system-ui}
+header,nav,section,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid #c3ccc8;padding-bottom:20px}
+header b{font:900 22px monospace;letter-spacing:2px}header span{font-size:13px;color:#326454}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;margin:34px 0 8px}p,summary{line-height:1.55;color:#435d63}
+button,select,input,textarea{padding:11px 14px;background:white;color:inherit;font:inherit;font-size:14px;max-width:100%;border:1px solid #bac7c5;border-radius:7px}
+button,summary,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#0d7162}button:disabled{opacity:.48;cursor:default}
+#run{background:#145444;color:white}#remove{color:#a33424}
+fieldset{margin:0;padding:0;border:none;min-width:0}summary{margin:13px 0;font-size:14px}
+textarea{width:100%;font:14px monospace}section{margin:22px 0;align-items:stretch}
+article{flex:1;padding:20px;background:white;border:1px solid #dce3df;border-radius:10px}
+article:last-child{color:#a3f3d3;background:#153b37}strong{display:block;font-size:clamp(20px,3vw,32px);margin-top:8px}
+.scroll{overflow:auto;border-radius:9px;background:white}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:15px 12px;border-bottom:1px solid #e2e8e3}th{background:#e4ebe6;font-size:12px}
+.hot{background:#ffeed9;color:#8f410e}#status{font-weight:600}h2{margin:32px 0 14px;font-size:19px}
+#list{display:grid;gap:6px;margin:14px 0}#list button{text-align:left;overflow-wrap:anywhere}
+#list .selected{background:#dbf3e9}#notice{color:#98471e}small{font-size:13px}#manage[hidden]{display:none}
+</style></head>
+<body>
+<header><b>◀◀ REWIND</b><span>● Local simulator &nbsp; / &nbsp; Synthetic orders only</span></header>
+<h1>Where did the totals diverge?</h1>
+<p>Replay one order with two policies. The first counts every delivery. The second checks refund IDs and the amount paid.</p>
+<fieldset id="panel"><nav>
+<select id="scenario" aria-label="Example">
+<option>Duplicate refund</option><option>Two valid refunds</option><option>Conflicting amount</option><option>Over the limit</option><option disabled>Custom trace</option>
+</select>
+<button id="run">Replay events →</button><button id="isolate">Isolate cause</button>
+<button id="save">Save a copy</button><button id="undo" hidden>Restore full trace</button>
+</nav>
+<details><summary>Edit JSON in paise · ₹1 = 100 paise</summary>
+<textarea rows="13" id="trace" aria-label="Refund trace" spellcheck="false"></textarea></details>
+<p role="alert" id="notice"></p>
+<section><article><small>Every delivery</small><strong id="naive">—</strong></article><article><small>Guarded total</small><strong id="guarded">—</strong></article><article><small>Difference</small><strong id="delta">—</strong></article></section>
+<p id="status" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Delivery</th><th>Refund</th><th>Amount</th><th>Decision</th><th>Original step</th><th>Every</th><th>Guarded</th></tr></thead><tbody id="steps"></tbody></table></div>
+<h2>Saved replays</h2>
+<div class="controls" id="manage" hidden><label for="title" id="selected"></label>
+<input id="title" maxlength="70" aria-label="Replay name"><button id="rename">Rename</button><button id="remove">Delete</button></div>
+<div id="list"></div>
+<nav><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></nav>
+</fieldset><script src="app.js"></script></body></html>
